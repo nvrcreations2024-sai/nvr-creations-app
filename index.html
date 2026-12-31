@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NVR Creations</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#14262b">
+<meta name="claude:search" content="A film production planner for NVR Creations. Track pre-production, production and post-production work, tasks, goals, promotion ideas and due-date reminders. Clapperboard-style header with tabbed lists, in Telugu and English.">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#14262b;--mute:#587077;--line:#cfdadd;--acc:#f2a900;--on:#14262b;--late:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c20;--card:#172a30;--ink:#eaf2f3;--mute:#9db3b9;--line:#2c454d;--late:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1c20;--card:#172a30;--ink:#eaf2f3;--mute:#9db3b9;--line:#2c454d;--late:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Anek Telugu",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+.clap{height:18px;background:repeating-linear-gradient(120deg,#14262b 0 26px,#f2a900 26px 52px);border-radius:6px 6px 0 0}
+h1{margin:8px 0 12px;font-size:2rem;font-weight:800;line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}button[aria-pressed="true"],.go{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.wide{grid-column:1/-1}input,select{min-width:0;width:100%}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-bottom:1px solid var(--line);padding:12px}
+li input{width:22px;height:22px;margin-top:2px;flex:none}
+li div{flex:1;overflow-wrap:anywhere}small{display:block;color:var(--mute)}
+.done b{text-decoration:line-through;color:var(--mute)}.late small{color:var(--late);font-weight:600}
+#msg{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<div class="clap"></div>
+<h1>NVR Creations</h1>
+<nav id="tabs"></nav>
+<form id="f">
+<input class="wide" id="title" required placeholder="కొత్త పని / idea రాయండి" aria-label="పని">
+<input id="film" placeholder="Film పేరు" aria-label="Film పేరు">
+<select id="cat" aria-label="విభాగం"></select>
+<input id="due" type="date" aria-label="తేదీ">
+<input id="time" type="time" aria-label="Time">
+<button class="go wide" id="add" disabled>Add చేయండి</button>
+</form>
+<p id="msg" role="status">Load అవుతోంది…</p>
+<ul id="list"></ul>
+</main>
+<script>
+const CATS={pre:"Pre-production",prod:"Production",post:"Post-production",task:"Tasks",goal:"Goals",promo:"Promotion ideas"};
+const TABS={all:"అన్నీ",...CATS,rem:"⏰ Reminders"};
+const $=i=>document.getElementById(i);
+let tab="all",items=[],col=null;
+for(const[k,v]of Object.entries(CATS))$("cat").add(new Option(v,k));
+for(const[k,v]of Object.entries(TABS)){
+const b=document.createElement("button");b.textContent=v;b.dataset.k=k;
+b.onclick=()=>{tab=k;if(CATS[k])$("cat").value=k;draw()};$("tabs").append(b);
+}
+const today=()=>new Date().toLocaleDateString("en-CA");
+function local(){try{return JSON.parse(localStorage.getItem("nvr"))||[]}catch{return[]}}
+function keep(){try{localStorage.setItem("nvr",JSON.stringify(items))}catch{$("msg").textContent="Save కాలేదు."}}
+async function save(it,remove){
+try{
+if(col){const d=col.doc(it.id);remove?await d.delete():await d.set(it)}
+else{items=items.filter(x=>x.id!==it.id);if(!remove)items.push(it);keep();draw()}
+return true;
+}catch{$("msg").textContent="Save కాలేదు. మళ్లీ ప్రయత్నించండి.";draw();return false}
+}
+function remind(x){
+const p=n=>String(n).padStart(2,"0"),a=new Date(x.due+"T"+(x.time||"09:00")),b=new Date(+a+18e5);
+const f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00";
+if(!/iPhone|iPad|Macintosh/.test(navigator.userAgent)){
+window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.title)+"&dates="+f(a)+"/"+f(b),"_blank");return}
+const t=x.title.replace(/[\\;,]/g,"\\$&").replace(/\n/g," ");
+const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//NVR Creations//EN","BEGIN:VEVENT","UID:"+x.id+"@nvr","DTSTAMP:"+f(new Date()),"DTSTART:"+f(a),"DTEND:"+f(b),"SUMMARY:"+t,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+t,"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));l.download="reminder.ics";l.click();
+}
+function draw(){
+for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.dataset.k===tab);
+const t=today();
+let v=items.filter(x=>tab==="all"||(tab==="rem"?x.due&&!x.done:x.cat===tab));
+v.sort((a,b)=>a.done-b.done||(a.due||"9999").localeCompare(b.due||"9999"));
+$("list").textContent="";
+const late=items.filter(x=>!x.done&&x.due&&x.due<=t).length;
+$("msg").textContent=late?`⚠️ ${late} పనులు ఈరోజు / గడువు దాటినవి ఉన్నాయి.`:v.length?"":"ఇక్కడ ఇంకా ఏమీ లేదు. పైన ఒకటి add చేయండి.";
+for(const x of v){
+const li=document.createElement("li"),c=document.createElement("input"),d=document.createElement("div"),n=document.createElement("b"),s=document.createElement("small"),r=document.createElement("button");
+li.className=x.done?"done":x.due&&x.due<=t?"late":"";
+c.type="checkbox";c.checked=x.done;c.setAttribute("aria-label","పూర్తయింది");c.onchange=()=>save({...x,done:c.checked});
+n.textContent=x.title;
+s.textContent=[CATS[x.cat],x.film,x.due&&x.due.split("-").reverse().join("-"),x.time].filter(Boolean).join(", ");
+r.textContent="✕";r.setAttribute("aria-label","తొలగించు");
+r.onclick=()=>{if(r.dataset.sure)save(x,true);else{r.dataset.sure=1;r.textContent="తొలగించాలా?"}};
+d.append(n,s);li.append(c,d);
+if(x.due&&!x.done){const bell=document.createElement("button");bell.textContent="🔔";bell.setAttribute("aria-label","Calendar reminder");bell.onclick=()=>remind(x);li.append(bell)}
+li.append(r);$("list").append(li);
+}
+}
+$("f").onsubmit=async e=>{
+e.preventDefault();
+const title=$("title").value.trim();if(!title)return;
+const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,film:$("film").value.trim(),cat:$("cat").value,due:$("due").value,time:$("time").value,done:false};
+$("title").value="";
+if(!await save(it))$("title").value=title;
+};
+function useLocal(){items=local();$("add").disabled=false;draw()}
+(async()=>{
+if(!window.claude?.use)return useLocal();
+try{
+const db=await claude.use("db"),user=await claude.use("user");
+if(!db||!user)return useLocal();
+col=db.collection("data/users/"+await user.id());
+col.onSnapshot(q=>{items=q.docs.map(d=>({...d.data()}));$("add").disabled=false;draw()},
+()=>{$("msg").textContent="Data load కాలేదు. Page మళ్లీ open చేయండి."});
+}catch{$("msg").textContent="Data load కాలేదు. Page మళ్లీ open చేయండి."}
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");navigator.storage?.persist?.();</script>
+</body>
+</html>
