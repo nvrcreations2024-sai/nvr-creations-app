@@ -155,7 +155,65 @@ button{font:inherit;cursor:pointer}
 </div>
 </section>
 
-<div class="page" id="page-films"><div class="card"><div class="cardtitle"><h3>Film Projects</h3><button class="pill" onclick="alert('Project creation form will be built in the next module.')">＋ Add Project</button></div><div class="placeholder"><strong>Film Project Management</strong>ప్రతి సినిమాకు Budget, Cast & Crew, Pre-production, Shooting, Post-production, Locations, Payments వివరాలు ఇక్కడ నిర్వహిస్తాం.</div></div></div>
+<div class="page" id="page-films">
+  <div class="card">
+    <div class="cardtitle">
+      <h3>Film Projects</h3>
+      <button class="pill" onclick="document.getElementById('projectForm').style.display='block'">＋ Add Project</button>
+    </div>
+
+    <div id="projectForm" style="display:none; padding:15px; background:#1b222c; border-radius:12px;">
+      <h3>Create New Film Project</h3>
+
+      <label>Project Name</label>
+      <input id="projectName" type="text" placeholder="Enter Project Name" style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Movie Title</label>
+      <input id="movieTitle" type="text" placeholder="Enter Movie Title" style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Language</label>
+      <select id="projectLanguage" style="width:100%;padding:12px;margin:8px 0;">
+        <option value="">Select Language</option>
+        <option>Tamil</option>
+        <option>Telugu</option>
+        <option>Hindi</option>
+        <option>Other</option>
+      </select>
+
+      <label>Director</label>
+      <input id="projectDirector" type="text" placeholder="Director Name" style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Producer</label>
+      <input id="projectProducer" type="text" placeholder="Producer Name" style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Film Budget (₹)</label>
+      <input id="projectBudget" type="number" placeholder="Enter Budget" style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Production Start Date</label>
+      <input id="projectStartDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Expected Release Date</label>
+      <input id="projectReleaseDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Project Status</label>
+      <select id="projectStatus" style="width:100%;padding:12px;margin:8px 0;">
+        <option>Pre-production</option>
+        <option>Shooting</option>
+        <option>Post-production</option>
+        <option>Completed</option>
+      </select>
+
+      <button class="pill" id="saveProjectBtn">Save Project</button>
+      <button class="pill" onclick="document.getElementById('projectForm').style.display='none'">Cancel</button>
+      <p id="projectMessage"></p>
+    </div>
+
+    <div id="projectList" class="placeholder">
+      <strong>Film Project Management</strong>
+      మీ సినిమా ప్రాజెక్టులు ఇక్కడ కనిపిస్తాయి.
+    </div>
+  </div>
+</div>
 <div class="page" id="page-tasks"><div class="card"><div class="placeholder"><strong>Task Management</strong>పనులు కేటాయించడం, బాధ్యతలు, గడువులు, పూర్తయిన పనుల వివరాలు ఇక్కడ ఉంటాయి.</div></div></div>
 <div class="page" id="page-schedule"><div class="card"><div class="placeholder"><strong>Shooting Schedule</strong>షూటింగ్ తేదీలు, Call Sheets, రోజువారీ షెడ్యూల్, లొకేషన్లు ఇక్కడ ఉంటాయి.</div></div></div>
 <div class="page" id="page-team"><div class="card"><div class="placeholder"><strong>Employee Management</strong>ఉద్యోగుల వివరాలు, పాత్రలు, విభాగాలు, హాజరు మరియు permissions ఇక్కడ ఉంటాయి.</div></div></div>
