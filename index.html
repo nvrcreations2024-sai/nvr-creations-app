@@ -10,51 +10,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--bg:#0d1117;--panel:#151b24;--panel2:#1b2430;--line:#293442;--text:#edf2f7;--muted:#9aa8b7;--gold:#d7a83e;--red:#d94b52;--blue:#4387d8;--green:#39b889;--shadow:0 12px 32px #0005}
+:root{--bg:#0d1117;--panel:#151b24;--panel2:#1b2430;--line:#293442;--text:#edf2f7;--muted:#9aa8b7;--gold:#d7a83e;--red:#d94b52;--blue:#4387d8;--green:#39b889}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,"Anek Telugu",sans-serif}
 button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:white;background:#101720;border:1px solid var(--line);border-radius:9px;padding:12px;width:100%;margin:6px 0 13px}
+textarea{min-height:110px;resize:vertical}
+label{font-size:12px;color:#c6d0dc}
 .app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
 .sidebar{background:#111720;border-right:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh;overflow:auto}
 .brand{padding:4px 10px 24px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .brandmark{display:flex;align-items:center;gap:10px}
-.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#b52d3b 0 48%,#2866ad 52%);display:grid;place-items:center;font-weight:900;color:white;letter-spacing:-2px}
-.brand h1{font-size:18px;margin:0;letter-spacing:1.2px}
-.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
-.navlabel{color:#718092;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:14px 11px 7px}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#b52d3b 0 48%,#2866ad 52%);display:grid;place-items:center;font-weight:900;color:white}
+.brand h1{font-size:18px;margin:0}
+.brand small{color:var(--muted);font-size:10px}
+.navlabel{color:#718092;font-size:10px;font-weight:800;padding:14px 11px 7px}
 .nav{display:grid;gap:5px}
 .nav button{border:0;background:transparent;color:#aeb9c6;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}
 .nav button:hover,.nav button.active{background:#26303d;color:white}
 .nav button.active{box-shadow:inset 3px 0 var(--gold)}
-.ico{width:20px;text-align:center;font-size:17px}
+.ico{width:20px;text-align:center}
 .sidefoot{margin-top:28px;border-top:1px solid var(--line);padding:17px 10px;color:var(--muted);font-size:12px}
 .main{min-width:0;padding:26px 30px 50px;max-width:1600px;width:100%;margin:auto}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
-.topbar h2{font-size:25px;margin:3px 0 0}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px}
+.topbar h2{font-size:25px;margin:3px 0}
 .top-actions{display:flex;gap:9px;align-items:center}
 .pill{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:10px}
+.primary{background:var(--gold);color:#17130a;border:0;font-weight:800}
 .admin{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);padding:7px 11px;border-radius:12px}
 .avatar{width:30px;height:30px;border-radius:50%;background:#39485a;display:grid;place-items:center;font-weight:800}
-.welcome{background:linear-gradient(110deg,#202a36,#151b24 70%);border:1px solid #35404d;border-radius:18px;padding:22px 24px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:15px;overflow:hidden;position:relative}
-.welcome:after{content:'NVR';position:absolute;right:25px;top:-25px;font-size:110px;font-weight:900;color:#ffffff08;letter-spacing:-8px}
+.welcome{background:linear-gradient(110deg,#202a36,#151b24 70%);border:1px solid #35404d;border-radius:18px;padding:22px 24px;margin-bottom:20px;display:flex;justify-content:space-between;gap:15px}
 .welcome h3{font-size:22px;margin:0 0 5px}
 .welcome p{margin:0;color:var(--muted)}
-.date{color:#d6bd83;font-size:12px;z-index:1}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}
-.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
-.staticon{width:34px;height:34px;border-radius:10px;background:#293443;display:grid;place-items:center;font-size:17px}
-.num{font-size:27px;font-weight:800;margin:12px 0 2px;letter-spacing:-.7px}
+.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.staticon{width:34px;height:34px;border-radius:10px;background:#293443;display:grid;place-items:center}
+.num{font-size:27px;font-weight:800;margin:12px 0 2px}
 .hint{color:var(--muted);font-size:11px}
 .positive{color:var(--green)}
 .sectiongrid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
-.cardtitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cardtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .cardtitle h3{font-size:15px;margin:0}
 .sub{color:var(--muted);font-size:11px}
-.linkbtn{border:0;background:transparent;color:var(--gold);font-size:12px}
+.linkbtn{border:0;background:transparent;color:var(--gold)}
 .projects{display:grid;gap:10px}
-.project{background:var(--panel2);border:1px solid #2b3745;border-radius:12px;padding:13px}
+.project{background:var(--panel2);border:1px solid #2b3745;border-radius:12px;padding:14px;cursor:pointer;transition:.2s}
+.project:hover{border-color:var(--gold);transform:translateY(-2px)}
 .projecttop{display:flex;justify-content:space-between;gap:10px}
 .project h4{margin:0 0 4px;font-size:14px}
 .project p{margin:0;color:var(--muted);font-size:11px}
@@ -62,33 +65,65 @@ button{font:inherit;cursor:pointer}
 .tag.gold{background:#45391f;color:#e6c46d}
 .progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:12px 0 5px}
 .bar{height:6px;border-radius:8px;background:#303b49;overflow:hidden}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f0d17a);border-radius:8px}
-.activity{display:grid;gap:0}
+.bar span{display:block;height:100%;background:var(--gold)}
 .activityitem{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
-.activityitem:last-child{border:0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin:6px 2px 0;flex:none}
 .activityitem b{font-size:12px;display:block}
 .activityitem small{color:var(--muted);font-size:10px}
 .deptgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .dept{background:var(--panel2);border:1px solid #2b3745;border-radius:11px;padding:13px}
-.dept span{font-size:18px}
 .dept b{display:block;font-size:12px;margin-top:6px}
 .dept small{color:var(--muted);font-size:10px}
 .lower{margin-top:16px}
 .page{display:none}
 .page.active{display:block}
 .placeholder{padding:28px;text-align:center;color:var(--muted)}
-.placeholder strong{display:block;color:var(--text);font-size:18px;margin-bottom:7px}
-.notice{font-size:11px;color:#d8c18c;margin-top:15px}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.sectiongrid{grid-template-columns:1fr}.deptgrid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:680px){.app{display:block}.sidebar{position:fixed;z-index:5;top:auto;bottom:0;left:0;right:0;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:#111720}.brand,.navlabel,.sidefoot{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{display:grid;justify-items:center;gap:2px;padding:7px 5px;font-size:9px;flex:1;text-align:center;border-radius:8px}.nav button .ico{font-size:17px}.main{padding:19px 14px 95px}.topbar{margin-bottom:17px}.topbar h2{font-size:21px}.top-actions .pill{display:none}.admin{font-size:11px}.welcome{padding:17px}.welcome h3{font-size:18px}.welcome p{font-size:12px;max-width:230px}.welcome:after{font-size:75px;right:8px;top:0}.stats{gap:9px}.card{padding:13px}.num{font-size:23px}.deptgrid{grid-template-columns:repeat(2,1fr)}.date{display:none}}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgrid>div{min-width:0}
+.detailhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.backbtn{background:#26303d;color:white;border:1px solid var(--line);padding:10px 15px;border-radius:9px}
+.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.info{background:var(--panel2);padding:14px;border-radius:10px}
+.info small{color:var(--muted);display:block;font-size:11px}
+.info b{display:block;margin-top:5px;overflow-wrap:anywhere}
+.detailsection{margin-top:15px}
+.detailsection h3{font-size:15px}
+.message{font-size:12px;color:var(--green);margin-top:10px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.sectiongrid{grid-template-columns:1fr}}
+@media(max-width:680px){
+.app{display:block}
+.sidebar{position:fixed;z-index:5;top:auto;bottom:0;left:0;right:0;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line)}
+.brand,.navlabel,.sidefoot{display:none}
+.nav{display:flex;justify-content:space-around;gap:2px}
+.nav button{display:grid;justify-items:center;gap:2px;padding:7px 2px;font-size:9px;flex:1;text-align:center}
+.nav button .ico{font-size:17px}
+.main{padding:19px 14px 100px}
+.topbar h2{font-size:19px}
+.top-actions .pill{display:none}
+.stats{gap:9px}
+.card{padding:13px}
+.num{font-size:23px}
+.deptgrid{grid-template-columns:repeat(2,1fr)}
+.detailgrid{grid-template-columns:1fr 1fr}
+.formgrid{grid-template-columns:1fr}
+}
 </style>
 </head>
 
 <body>
+
 <div class="app">
+
 <aside class="sidebar">
-<div class="brand"><div class="brandmark"><div class="mark">NVR</div><div><h1>NVR CREATIONS</h1><small>FILM PRODUCTION</small></div></div></div>
+<div class="brand">
+<div class="brandmark">
+<div class="mark">NVR</div>
+<div><h1>NVR CREATIONS</h1><small>FILM PRODUCTION</small></div>
+</div>
+</div>
+
 <div class="navlabel">WORKSPACE</div>
 <nav class="nav" id="nav">
 <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
@@ -99,6 +134,7 @@ button{font:inherit;cursor:pointer}
 <button data-page="accounts"><span class="ico">₹</span>Accounts</button>
 <button data-page="reports"><span class="ico">▤</span>Reports</button>
 </nav>
+
 <div class="navlabel">COMPANY</div>
 <nav class="nav">
 <button data-page="departments"><span class="ico">◈</span>Departments</button>
@@ -106,126 +142,350 @@ button{font:inherit;cursor:pointer}
 <button data-page="documents"><span class="ico">▧</span>Documents</button>
 <button data-page="settings"><span class="ico">⚙</span>Settings</button>
 </nav>
-<div class="sidefoot">NVR Creations<br>Company Management System<br><span style="color:#718092">Dashboard preview v1.0</span></div>
+
+<div class="sidefoot">NVR Creations<br>Company Management System<br>Version 2.0</div>
 </aside>
 
 <main class="main">
+
 <header class="topbar">
-<div><div class="eyebrow">NVR CREATIONS / WORKSPACE</div><h2 id="pageTitle">Company Dashboard</h2></div>
+<div>
+<div class="eyebrow">NVR CREATIONS / WORKSPACE</div>
+<h2 id="pageTitle">Company Dashboard</h2>
+</div>
 <div class="top-actions">
-<button class="pill" id="connectFirebaseBtn">☁ Connect Firebase</button>
+<button class="pill" id="connectFirebaseBtn">☁ Firebase</button>
 <div class="admin"><div class="avatar">A</div><span>Admin</span></div>
 </div>
 </header>
 
+<!-- DASHBOARD -->
+
 <section class="page active" id="page-dashboard">
-<div class="welcome"><div><div class="eyebrow">COMPANY OVERVIEW</div><h3>Welcome to NVR Creations</h3><p>మీ కంపెనీ మరియు సినిమా ప్రాజెక్టుల నిర్వహణ ఒకే చోట.</p></div><div class="date" id="today"></div></div>
-<div class="stats">
-<div class="card"><div class="stathead">Active Film Projects <span class="staticon">🎬</span></div><div class="num">02</div><div class="hint"><span class="positive">●</span> Projects in progress</div></div>
-<div class="card"><div class="stathead">Team Members <span class="staticon">♙</span></div><div class="num">—</div><div class="hint">Employee records to be added</div></div>
-<div class="card"><div class="stathead">Upcoming Tasks <span class="staticon">☑</span></div><div class="num">—</div><div class="hint">Task tracking to be connected</div></div>
-<div class="card"><div class="stathead">Project Budget <span class="staticon">₹</span></div><div class="num">—</div><div class="hint">Finance data to be added</div></div>
+
+<div class="welcome">
+<div>
+<div class="eyebrow">COMPANY OVERVIEW</div>
+<h3>Welcome to NVR Creations</h3>
+<p>మీ కంపెనీ మరియు సినిమా ప్రాజెక్టుల నిర్వహణ ఒకే చోట.</p>
 </div>
+<div id="today"></div>
+</div>
+
+<div class="stats">
+<div class="card">
+<div class="stathead">Total Film Projects <span>🎬</span></div>
+<div class="num" id="totalProjects">0</div>
+<div class="hint">Firebase Projects</div>
+</div>
+<div class="card">
+<div class="stathead">Active Projects <span>🟢</span></div>
+<div class="num" id="activeProjects">0</div>
+<div class="hint">Projects in progress</div>
+</div>
+<div class="card">
+<div class="stathead">Team Members <span>♙</span></div>
+<div class="num">—</div>
+<div class="hint">To be added</div>
+</div>
+<div class="card">
+<div class="stathead">Project Budget <span>₹</span></div>
+<div class="num" id="totalBudget">₹0</div>
+<div class="hint">Saved project budgets</div>
+</div>
+</div>
+
 <div class="sectiongrid">
 <div class="card">
-<div class="cardtitle"><div><h3>Film Projects</h3><div class="sub">ప్రాజెక్టుల స్థితి</div></div><button class="linkbtn" onclick="showPage('films')">View all →</button></div>
-<div class="projects">
-<div class="project"><div class="projecttop"><div><h4>Film Project 01</h4><p>Pre-production · Project details pending</p></div><span class="tag gold">Planning</span></div><div class="progressrow"><span>Progress</span><span>—</span></div><div class="bar"><span style="width:18%"></span></div></div>
-<div class="project"><div class="projecttop"><div><h4>Film Project 02</h4><p>Production · Project details pending</p></div><span class="tag">Active</span></div><div class="progressrow"><span>Progress</span><span>—</span></div><div class="bar"><span style="width:42%"></span></div></div>
+<div class="cardtitle">
+<div><h3>Film Projects</h3><div class="sub">మీ అసలు Firebase Projects</div></div>
+<button class="linkbtn" onclick="showPage('films')">View all →</button>
 </div>
-<div class="notice">* ఇవి డిజైన్ కోసం ఉంచిన నమూనా ప్రాజెక్టులు. మీ అసలు డేటా కాదు.</div>
+<div class="projects" id="dashboardProjects">
+<div class="empty">Loading Projects...</div>
 </div>
+</div>
+
 <div class="card">
-<div class="cardtitle"><div><h3>Recent Activity</h3><div class="sub">తాజా అప్‌డేట్స్</div></div></div>
-<div class="activity">
-<div class="activityitem"><span class="dot"></span><div><b>Company Dashboard సిద్ధమవుతోంది</b><small>Workspace design preview</small></div></div>
-<div class="activityitem"><span class="dot" style="background:var(--blue)"></span><div><b>Firebase setup</b><small>Authentication & database integration next</small></div></div>
-<div class="activityitem"><span class="dot" style="background:var(--green)"></span><div><b>Film management</b><small>Project module planned</small></div></div>
+<div class="cardtitle"><h3>Recent Activity</h3></div>
+<div class="activityitem"><span class="dot"></span><div><b>Firebase Connected</b><small>Project database integration</small></div></div>
+<div class="activityitem"><span class="dot"></span><div><b>Project Management</b><small>Live project records</small></div></div>
 </div>
 </div>
-</div>
+
 <div class="card lower">
-<div class="cardtitle"><div><h3>Company Departments</h3><div class="sub">మీ కంపెనీ విభాగాలు</div></div><button class="linkbtn" onclick="showPage('departments')">Manage →</button></div>
+<div class="cardtitle"><h3>Company Departments</h3></div>
 <div class="deptgrid">
-<div class="dept"><span>🎥</span><b>Production</b><small>Production team</small></div>
-<div class="dept"><span>🎬</span><b>Direction</b><small>Creative team</small></div>
-<div class="dept"><span>₹</span><b>Accounts</b><small>Finance team</small></div>
-<div class="dept"><span>♙</span><b>Casting</b><small>Artists & talent</small></div>
-<div class="dept"><span>📍</span><b>Locations</b><small>Location team</small></div>
-<div class="dept"><span>📷</span><b>Camera</b><small>Cinematography</small></div>
-<div class="dept"><span>✂</span><b>Editing</b><small>Post-production</small></div>
-<div class="dept"><span>📣</span><b>Marketing</b><small>Promotions</small></div>
+<div class="dept">🎥<b>Production</b><small>Production team</small></div>
+<div class="dept">🎬<b>Direction</b><small>Creative team</small></div>
+<div class="dept">₹<b>Accounts</b><small>Finance team</small></div>
+<div class="dept">♙<b>Casting</b><small>Artists & talent</small></div>
+<div class="dept">📍<b>Locations</b><small>Location team</small></div>
+<div class="dept">📷<b>Camera</b><small>Cinematography</small></div>
+<div class="dept">✂<b>Editing</b><small>Post-production</small></div>
+<div class="dept">📣<b>Marketing</b><small>Promotions</small></div>
 </div>
+</div>
+
+</section>
+
+<!-- FILMS PAGE -->
+
+<section class="page" id="page-films">
+
+<div class="card">
+
+<div class="cardtitle">
+<h3>Film Projects</h3>
+<button class="pill primary" onclick="toggleForm()">＋ Add Project</button>
+</div>
+
+<div id="projectForm" class="hidden" style="background:#1b222c;padding:16px;border-radius:12px;margin-bottom:18px">
+
+<h3>Create New Film Project</h3>
+
+<div class="formgrid">
+
+<div><label>Project Name</label><input id="projectName" placeholder="Film Project 03"></div>
+
+<div><label>Movie Title</label><input id="movieTitle" placeholder="Movie Title"></div>
+
+<div><label>Language</label>
+<select id="projectLanguage">
+<option value="">Select Language</option>
+<option>Tamil</option><option>Telugu</option><option>Hindi</option><option>Other</option>
+</select></div>
+
+<div><label>Director</label><input id="projectDirector" placeholder="Director Name"></div>
+
+<div><label>Producer</label><input id="projectProducer" placeholder="Producer Name"></div>
+
+<div><label>Film Budget (₹)</label><input id="projectBudget" type="number" placeholder="Enter Budget"></div>
+
+<div><label>Production Start Date</label><input id="projectStartDate" type="date"></div>
+
+<div><label>Expected Release Date</label><input id="projectReleaseDate" type="date"></div>
+
+<div><label>Project Status</label>
+<select id="projectStatus">
+<option>Pending</option>
+<option>Pre-production</option>
+<option>Active</option>
+<option>Shooting</option>
+<option>Post-production</option>
+<option>Completed</option>
+</select></div>
+
+</div>
+
+<button class="pill primary" id="saveProjectBtn">Save Project</button>
+<button class="pill" onclick="toggleForm()">Cancel</button>
+<p id="projectMessage" class="message"></p>
+
+</div>
+
+<div id="projectList" class="projects">
+<div class="empty">Firebase నుంచి Projects తీసుకొస్తున్నాం...</div>
+</div>
+
 </div>
 </section>
 
-<div class="page" id="page-films">
-<div class="card">
-<div class="cardtitle">
-<h3>Film Projects</h3>
-<button class="pill" onclick="document.getElementById('projectForm').style.display='block'">＋ Add Project</button>
-</div>
-<div id="projectForm" style="display:none;padding:15px;background:#1b222c;border-radius:12px;">
-<h3>Create New Film Project</h3>
-<label>Project Name</label>
-<input id="projectName" type="text" placeholder="Enter Project Name" style="width:100%;padding:12px;margin:8px 0;">
-<label>Movie Title</label>
-<input id="movieTitle" type="text" placeholder="Enter Movie Title" style="width:100%;padding:12px;margin:8px 0;">
-<label>Language</label>
-<select id="projectLanguage" style="width:100%;padding:12px;margin:8px 0;">
-<option value="">Select Language</option><option>Tamil</option><option>Telugu</option><option>Hindi</option><option>Other</option>
-</select>
-<label>Director</label>
-<input id="projectDirector" type="text" placeholder="Director Name" style="width:100%;padding:12px;margin:8px 0;">
-<label>Producer</label>
-<input id="projectProducer" type="text" placeholder="Producer Name" style="width:100%;padding:12px;margin:8px 0;">
-<label>Film Budget (₹)</label>
-<input id="projectBudget" type="number" placeholder="Enter Budget" style="width:100%;padding:12px;margin:8px 0;">
-<label>Production Start Date</label>
-<input id="projectStartDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
-<label>Expected Release Date</label>
-<input id="projectReleaseDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
-<label>Project Status</label>
-<select id="projectStatus" style="width:100%;padding:12px;margin:8px 0;">
-<option>Pre-production</option><option>Shooting</option><option>Post-production</option><option>Completed</option>
-</select>
-<button class="pill" id="saveProjectBtn">Save Project</button>
-<button class="pill" onclick="document.getElementById('projectForm').style.display='none'">Cancel</button>
-<p id="projectMessage"></p>
-</div>
-<div id="projectList" class="placeholder"><strong>Film Project Management</strong>మీ సినిమా ప్రాజెక్టులు ఇక్కడ కనిపిస్తాయి.</div>
-</div>
+<!-- PROJECT DETAILS -->
+
+<section class="page" id="page-projectDetails">
+
+<div class="detailhead">
+<button class="backbtn" onclick="showPage('films')">← Back to Projects</button>
+<span class="eyebrow">PROJECT MANAGEMENT</span>
 </div>
 
-<div class="page" id="page-tasks"><div class="card"><div class="placeholder"><strong>Task Management</strong>పనులు కేటాయించడం, బాధ్యతలు, గడువులు, పూర్తయిన పనుల వివరాలు ఇక్కడ ఉంటాయి.</div></div></div>
-<div class="page" id="page-schedule"><div class="card"><div class="placeholder"><strong>Shooting Schedule</strong>షూటింగ్ తేదీలు, Call Sheets, రోజువారీ షెడ్యూల్, లొకేషన్లు ఇక్కడ ఉంటాయి.</div></div></div>
-<div class="page" id="page-team"><div class="card"><div class="placeholder"><strong>Employee Management</strong>ఉద్యోగుల వివరాలు, పాత్రలు, విభాగాలు, హాజరు మరియు permissions ఇక్కడ ఉంటాయి.</div></div></div>
-<div class="page" id="page-accounts"><div class="card"><div class="placeholder"><strong>Accounts & Finance</strong>బడ్జెట్, ఖర్చులు, చెల్లింపులు, ఇన్వెస్టర్లు మరియు బకాయిలు ఇక్కడ ఉంటాయి.</div></div></div>
-<div class="page" id="page-reports"><div class="card"><div class="placeholder"><strong>Reports & Analytics</strong>సినిమా వారీగా మరియు కంపెనీ వారీగా రిపోర్టులు ఇక్కడ ఉంటాయి.</div></div></div>
-<div class="page" id="page-departments"><div class="card"><div class="placeholder"><strong>Departments</strong>Production, Direction, Accounts, Casting, Locations, Art, Camera, Editing, Marketing విభాగాలను నిర్వహించవచ్చు.</div></div></div>
-<div class="page" id="page-locations"><div class="card"><div class="placeholder"><strong>Locations</strong>షూటింగ్ లొకేషన్లు, చిరునామాలు, అనుమతులు, ఖర్చుల వివరాలు ఇక్కడ ఉంటాయి.</div></div></div>
-<div class="page" id="page-documents"><div class="card"><div class="placeholder"><strong>Documents & Contracts</strong>అగ్రిమెంట్లు, కాంట్రాక్టులు, బిల్లులు మరియు ఇతర ఫైళ్లను భద్రపరుస్తాం.</div></div></div>
-<div class="page" id="page-settings"><div class="card"><div class="placeholder"><strong>Settings</strong>Admin profile, company details, roles, access permissions మరియు branding settings.</div></div></div>
+<div class="card">
+
+<div class="cardtitle">
+<div>
+<div class="eyebrow">NVR CREATIONS</div>
+<h2 id="detailProjectName">Project Details</h2>
+<div class="sub" id="detailMovieTitle"></div>
+</div>
+<span class="tag" id="detailStatus">Pending</span>
+</div>
+
+<div class="detailgrid">
+<div class="info"><small>Language</small><b id="detailLanguage">—</b></div>
+<div class="info"><small>Director</small><b id="detailDirector">—</b></div>
+<div class="info"><small>Producer</small><b id="detailProducer">—</b></div>
+<div class="info"><small>Film Budget</small><b id="detailBudget">—</b></div>
+<div class="info"><small>Start Date</small><b id="detailStart">—</b></div>
+<div class="info"><small>Release Date</small><b id="detailRelease">—</b></div>
+</div>
+
+</div>
+
+<div class="card detailsection">
+<h3>Update Project Information</h3>
+
+<div class="formgrid">
+<div><label>Project Name</label><input id="editName"></div>
+<div><label>Movie Title</label><input id="editTitle"></div>
+<div><label>Language</label><input id="editLanguage"></div>
+<div><label>Director</label><input id="editDirector"></div>
+<div><label>Producer</label><input id="editProducer"></div>
+<div><label>Budget (₹)</label><input id="editBudget" type="number"></div>
+<div><label>Start Date</label><input id="editStart" type="date"></div>
+<div><label>Release Date</label><input id="editRelease" type="date"></div>
+<div><label>Project Status</label>
+<select id="editStatus">
+<option>Pending</option>
+<option>Pre-production</option>
+<option>Active</option>
+<option>Shooting</option>
+<option>Post-production</option>
+<option>Completed</option>
+</select></div>
+</div>
+
+<button class="pill primary" id="updateProjectBtn">Save Project Changes</button>
+<p id="updateMessage" class="message"></p>
+</div>
+
+<div class="card detailsection">
+<h3>Story & Script</h3>
+<label>Story Details</label>
+<textarea id="editStory" placeholder="Enter your movie story..."></textarea>
+<label>Screenplay / Script Notes</label>
+<textarea id="editScript" placeholder="Enter screenplay and script details..."></textarea>
+</div>
+
+<div class="card detailsection">
+<h3>Cast & Crew</h3>
+<label>Cast Details</label>
+<textarea id="editCast" placeholder="Hero, Heroine, Supporting Artists..."></textarea>
+<label>Crew Details</label>
+<textarea id="editCrew" placeholder="Director, Cinematographer, Music Director, Editor..."></textarea>
+</div>
+
+<div class="card detailsection">
+<h3>Production Planning</h3>
+<label>Production Schedule</label>
+<textarea id="editSchedule" placeholder="Shooting schedule and dates..."></textarea>
+<label>Locations</label>
+<textarea id="editLocations" placeholder="Shooting locations and permissions..."></textarea>
+</div>
+
+<div class="card detailsection">
+<h3>Finance & Expenses</h3>
+<label>Expense Details</label>
+<textarea id="editExpenses" placeholder="Production expenses and payments..."></textarea>
+<label>Investor Details</label>
+<textarea id="editInvestors" placeholder="Investor agreements and payment details..."></textarea>
+
+<button class="pill primary" id="saveExtraBtn">Save All Project Details</button>
+<p id="extraMessage" class="message"></p>
+</div>
+
+</section>
+
+<!-- OTHER PAGES -->
+
+<div class="page" id="page-tasks"><div class="card placeholder"><strong>Task Management</strong>పనులు మరియు బాధ్యతలు.</div></div>
+<div class="page" id="page-schedule"><div class="card placeholder"><strong>Shooting Schedule</strong>షూటింగ్ తేదీలు మరియు Call Sheets.</div></div>
+<div class="page" id="page-team"><div class="card placeholder"><strong>Employee Management</strong>ఉద్యోగుల వివరాలు.</div></div>
+<div class="page" id="page-accounts"><div class="card placeholder"><strong>Accounts & Finance</strong>బడ్జెట్, ఖర్చులు మరియు చెల్లింపులు.</div></div>
+<div class="page" id="page-reports"><div class="card placeholder"><strong>Reports & Analytics</strong>సినిమా వారీగా రిపోర్టులు.</div></div>
+<div class="page" id="page-departments"><div class="card placeholder"><strong>Departments</strong>కంపెనీ విభాగాలు.</div></div>
+<div class="page" id="page-locations"><div class="card placeholder"><strong>Locations</strong>షూటింగ్ లొకేషన్లు.</div></div>
+<div class="page" id="page-documents"><div class="card placeholder"><strong>Documents & Contracts</strong>అగ్రిమెంట్లు మరియు కాంట్రాక్టులు.</div></div>
+<div class="page" id="page-settings"><div class="card placeholder"><strong>Settings</strong>Company Settings.</div></div>
+
 </main>
 </div>
 
+<!-- LOGIN -->
+
+<div id="loginOverlay" style="display:none;position:fixed;inset:0;background:#101318;z-index:99999;align-items:center;justify-content:center;padding:20px">
+<div style="background:#1b222c;padding:28px;border-radius:16px;width:100%;max-width:380px;color:white">
+<h2>NVR CREATIONS</h2>
+<h3>Admin Login</h3>
+<input id="adminEmail" type="email" placeholder="Admin Email">
+<input id="adminPassword" type="password" placeholder="Password">
+<button id="adminLoginBtn" class="pill primary" style="width:100%">LOGIN</button>
+<p id="loginMessage"></p>
+</div>
+</div>
+
 <script>
-const titles={dashboard:'Company Dashboard',films:'Film Projects',tasks:'Task Management',schedule:'Shooting Schedule',team:'Employee Management',accounts:'Accounts & Finance',reports:'Reports & Analytics',departments:'Departments',locations:'Locations',documents:'Documents & Contracts',settings:'Settings'};
+const titles={
+dashboard:'Company Dashboard',
+films:'Film Projects',
+projectDetails:'Project Details',
+tasks:'Task Management',
+schedule:'Shooting Schedule',
+team:'Employee Management',
+accounts:'Accounts & Finance',
+reports:'Reports & Analytics',
+departments:'Departments',
+locations:'Locations',
+documents:'Documents & Contracts',
+settings:'Settings'
+};
+
 function showPage(p){
 document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-document.getElementById('page-'+p).classList.add('active');
-document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+const page=document.getElementById('page-'+p);
+if(page)page.classList.add('active');
+
+document.querySelectorAll('#nav button').forEach(x=>{
+x.classList.toggle('active',x.dataset.page===p);
+});
+
 document.getElementById('pageTitle').textContent=titles[p]||'Dashboard';
 window.scrollTo(0,0);
 }
-document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+document.querySelectorAll('#nav button').forEach(b=>{
+b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+
+document.getElementById('today').textContent=
+new Date().toLocaleDateString('en-IN',{
+weekday:'long',day:'numeric',month:'long',year:'numeric'
+});
+
+function toggleForm(){
+document.getElementById('projectForm').classList.toggle('hidden');
+}
+
+function safe(value){
+return String(value??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function money(value){
+return '₹'+Number(value||0).toLocaleString('en-IN');
+}
 </script>
 
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+onSnapshot,
+doc,
+updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyAduHDOH3Eo4502Qml8gmgFmVPoqfBFGVU",
@@ -238,96 +498,370 @@ measurementId:"G-1PR352T9HK"
 };
 
 const ADMIN_UID="te8a2MiM01TLOa1XRtb3YPO1uz32";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+
 window.nvrFirebase={app,auth,db};
 
-const loginOverlay=document.getElementById("loginOverlay");
-const loginButton=document.getElementById("adminLoginBtn");
-const loginMessage=document.getElementById("loginMessage");
+let projects=[];
+let selectedProjectId=null;
+let stopListening=null;
 
-function showLogin(){loginOverlay.style.display="flex";}
-function hideLogin(){loginOverlay.style.display="none";}
+const loginOverlay=document.getElementById('loginOverlay');
+const loginButton=document.getElementById('adminLoginBtn');
+const loginMessage=document.getElementById('loginMessage');
 
-onAuthStateChanged(auth,async(user)=>{
-if(user&&user.uid===ADMIN_UID){hideLogin();}
-else{
+function showLogin(){loginOverlay.style.display='flex'}
+function hideLogin(){loginOverlay.style.display='none'}
+
+onAuthStateChanged(auth,async user=>{
+
+if(user&&user.uid===ADMIN_UID){
+hideLogin();
+startProjectListener();
+}else{
+if(stopListening){stopListening();stopListening=null}
 if(user)await signOut(auth);
 showLogin();
 }
+
 });
 
-loginButton.addEventListener("click",async()=>{
-const email=document.getElementById("adminEmail").value.trim();
-const password=document.getElementById("adminPassword").value;
+loginButton.addEventListener('click',async()=>{
+
+const email=document.getElementById('adminEmail').value.trim();
+const password=document.getElementById('adminPassword').value;
+
 if(!email||!password){
-loginMessage.textContent="Email మరియు Password నమోదు చేయండి.";
+loginMessage.textContent='Email మరియు Password నమోదు చేయండి.';
 return;
 }
+
 loginButton.disabled=true;
-loginMessage.textContent="Login అవుతోంది...";
+loginMessage.textContent='Login అవుతోంది...';
+
 try{
+
 const result=await signInWithEmailAndPassword(auth,email,password);
+
 if(result.user.uid!==ADMIN_UID){
 await signOut(auth);
-loginMessage.textContent="ఈ Account కు Admin Access లేదు.";
-return;
+loginMessage.textContent='ఈ Account కు Admin Access లేదు.';
 }
-loginMessage.textContent="Login Successful!";
+
 }catch(error){
-loginMessage.textContent="Login Failed: "+error.message;
+loginMessage.textContent='Login Failed: '+error.message;
 }finally{
 loginButton.disabled=false;
 }
+
 });
 
 window.nvrLogout=()=>signOut(auth);
 
-const saveProjectBtn=document.getElementById("saveProjectBtn");
-saveProjectBtn.addEventListener("click",async()=>{
-const project={
-projectName:document.getElementById("projectName").value.trim(),
-movieTitle:document.getElementById("movieTitle").value.trim(),
-language:document.getElementById("projectLanguage").value,
-director:document.getElementById("projectDirector").value.trim(),
-producer:document.getElementById("projectProducer").value.trim(),
-budget:Number(document.getElementById("projectBudget").value||0),
-startDate:document.getElementById("projectStartDate").value,
-releaseDate:document.getElementById("projectReleaseDate").value,
-status:document.getElementById("projectStatus").value,
-createdAt:new Date().toISOString()
-};
+// REALTIME FIREBASE PROJECT LISTENER
 
-if(!project.projectName||!project.movieTitle){
-document.getElementById("projectMessage").textContent="Project Name మరియు Movie Title నమోదు చేయండి.";
+function startProjectListener(){
+
+if(stopListening)stopListening();
+
+stopListening=onSnapshot(
+collection(db,'projects'),
+
+snapshot=>{
+
+projects=snapshot.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+projects.sort((a,b)=>
+String(b.createdAt||'').localeCompare(String(a.createdAt||''))
+);
+
+renderProjects();
+renderDashboard();
+
+if(selectedProjectId){
+const current=projects.find(p=>p.id===selectedProjectId);
+if(current)fillProjectDetails(current);
+}
+
+},
+
+error=>{
+console.error(error);
+document.getElementById('projectList').innerHTML=
+'<div class="empty">Firebase Read Error: '+safe(error.message)+'</div>';
+}
+
+);
+
+}
+
+// PROJECT CARDS
+
+function projectCard(p){
+
+const status=p.status||'Pending';
+const isComplete=status==='Completed';
+
+return `
+<div class="project" data-project-id="${safe(p.id)}">
+<div class="projecttop">
+<div>
+<h4>${safe(p.projectName||'Untitled Project')}</h4>
+<p>${safe(p.movieTitle||'Movie Title Not Added')} · ${safe(p.language||'Language Not Added')}</p>
+</div>
+<span class="tag ${isComplete?'':'gold'}">${safe(status)}</span>
+</div>
+<div class="progressrow">
+<span>Director: ${safe(p.director||'—')}</span>
+<span>${safe(p.releaseDate||'')}</span>
+</div>
+<div class="bar"><span style="width:${isComplete?100:status==='Shooting'?65:status==='Active'?42:18}%"></span></div>
+<div style="text-align:right;color:var(--gold);font-size:11px;margin-top:9px">
+Open Project Details →
+</div>
+</div>
+`;
+
+}
+
+function renderProjects(){
+
+const list=document.getElementById('projectList');
+
+if(projects.length===0){
+list.innerHTML='<div class="empty">ఇంకా Projects లేవు. Add Project ద్వారా కొత్త సినిమా జోడించండి.</div>';
 return;
 }
 
-saveProjectBtn.disabled=true;
-document.getElementById("projectMessage").textContent="Saving...";
-try{
-await addDoc(collection(db,"projects"),project);
-document.getElementById("projectMessage").textContent="Project Saved Successfully!";
-document.getElementById("projectForm").style.display="none";
-}catch(error){
-document.getElementById("projectMessage").textContent="Save Failed: "+error.message;
-}finally{
-saveProjectBtn.disabled=false;
-}
-});
-</script>
+list.innerHTML=projects.map(projectCard).join('');
 
-<div id="loginOverlay" style="display:none;position:fixed;inset:0;background:#101318;z-index:99999;align-items:center;justify-content:center;padding:20px;">
-<div style="background:#1b222c;padding:28px;border-radius:16px;width:100%;max-width:380px;color:white;">
-<h2>NVR CREATIONS</h2>
-<h3>Admin Login</h3>
-<input id="adminEmail" type="email" placeholder="Admin Email" style="width:100%;padding:13px;margin:10px 0;">
-<input id="adminPassword" type="password" placeholder="Password" style="width:100%;padding:13px;margin:10px 0;">
-<button id="adminLoginBtn" style="width:100%;padding:14px;background:#d7193f;color:white;border:0;border-radius:8px;">LOGIN</button>
-<p id="loginMessage"></p>
-</div>
-</div>
+}
+
+function renderDashboard(){
+
+document.getElementById('totalProjects').textContent=projects.length;
+
+document.getElementById('activeProjects').textContent=
+projects.filter(p=>['Active','Shooting','Post-production','Pre-production'].includes(p.status)).length;
+
+const budget=projects.reduce((sum,p)=>sum+Number(p.budget||0),0);
+
+document.getElementById('totalBudget').textContent=money(budget);
+
+const dash=document.getElementById('dashboardProjects');
+
+dash.innerHTML=projects.length?
+projects.slice(0,5).map(projectCard).join(''):
+'<div class="empty">Projects ఇంకా లేవు.</div>';
+
+}
+
+// CLICK PROJECT TO OPEN DETAILS
+
+document.addEventListener('click',event=>{
+
+const card=event.target.closest('[data-project-id]');
+
+if(!card)return;
+
+const id=card.dataset.projectId;
+
+const project=projects.find(p=>p.id===id);
+
+if(project){
+openProject(project);
+}
+
+});
+
+function openProject(p){
+
+selectedProjectId=p.id;
+
+fillProjectDetails(p);
+
+showPage('projectDetails');
+
+}
+
+function fillProjectDetails(p){
+
+document.getElementById('detailProjectName').textContent=p.projectName||'Untitled Project';
+document.getElementById('detailMovieTitle').textContent=p.movieTitle||'';
+
+document.getElementById('detailLanguage').textContent=p.language||'—';
+document.getElementById('detailDirector').textContent=p.director||'—';
+document.getElementById('detailProducer').textContent=p.producer||'—';
+document.getElementById('detailBudget').textContent=money(p.budget);
+document.getElementById('detailStart').textContent=p.startDate||'—';
+document.getElementById('detailRelease').textContent=p.releaseDate||'—';
+document.getElementById('detailStatus').textContent=p.status||'Pending';
+
+document.getElementById('editName').value=p.projectName||'';
+document.getElementById('editTitle').value=p.movieTitle||'';
+document.getElementById('editLanguage').value=p.language||'';
+document.getElementById('editDirector').value=p.director||'';
+document.getElementById('editProducer').value=p.producer||'';
+document.getElementById('editBudget').value=p.budget||'';
+document.getElementById('editStart').value=p.startDate||'';
+document.getElementById('editRelease').value=p.releaseDate||'';
+document.getElementById('editStatus').value=p.status||'Pending';
+
+document.getElementById('editStory').value=p.story||'';
+document.getElementById('editScript').value=p.script||'';
+document.getElementById('editCast').value=p.cast||'';
+document.getElementById('editCrew').value=p.crew||'';
+document.getElementById('editSchedule').value=p.schedule||'';
+document.getElementById('editLocations').value=p.locations||'';
+document.getElementById('editExpenses').value=p.expenses||'';
+document.getElementById('editInvestors').value=p.investors||'';
+
+}
+
+// SAVE NEW PROJECT
+
+document.getElementById('saveProjectBtn').addEventListener('click',async()=>{
+
+const project={
+
+projectName:document.getElementById('projectName').value.trim(),
+movieTitle:document.getElementById('movieTitle').value.trim(),
+language:document.getElementById('projectLanguage').value,
+director:document.getElementById('projectDirector').value.trim(),
+producer:document.getElementById('projectProducer').value.trim(),
+budget:Number(document.getElementById('projectBudget').value||0),
+startDate:document.getElementById('projectStartDate').value,
+releaseDate:document.getElementById('projectReleaseDate').value,
+status:document.getElementById('projectStatus').value,
+createdAt:new Date().toISOString()
+
+};
+
+const message=document.getElementById('projectMessage');
+
+if(!project.projectName||!project.movieTitle){
+message.textContent='Project Name మరియు Movie Title నమోదు చేయండి.';
+return;
+}
+
+const btn=document.getElementById('saveProjectBtn');
+btn.disabled=true;
+message.textContent='Saving...';
+
+try{
+
+const result=await addDoc(collection(db,'projects'),project);
+
+message.textContent='Project Saved Successfully!';
+
+document.getElementById('projectForm').classList.add('hidden');
+
+document.querySelectorAll('#projectForm input').forEach(x=>x.value='');
+
+document.getElementById('projectLanguage').value='';
+document.getElementById('projectStatus').value='Pending';
+
+setTimeout(()=>{
+const saved=projects.find(p=>p.id===result.id);
+if(saved)openProject(saved);
+},700);
+
+}catch(error){
+message.textContent='Save Failed: '+error.message;
+}finally{
+btn.disabled=false;
+}
+
+});
+
+// UPDATE PROJECT MAIN INFORMATION
+
+document.getElementById('updateProjectBtn').addEventListener('click',async()=>{
+
+if(!selectedProjectId)return;
+
+const data={
+
+projectName:document.getElementById('editName').value.trim(),
+movieTitle:document.getElementById('editTitle').value.trim(),
+language:document.getElementById('editLanguage').value.trim(),
+director:document.getElementById('editDirector').value.trim(),
+producer:document.getElementById('editProducer').value.trim(),
+budget:Number(document.getElementById('editBudget').value||0),
+startDate:document.getElementById('editStart').value,
+releaseDate:document.getElementById('editRelease').value,
+status:document.getElementById('editStatus').value
+
+};
+
+const msg=document.getElementById('updateMessage');
+const btn=document.getElementById('updateProjectBtn');
+
+btn.disabled=true;
+msg.textContent='Updating...';
+
+try{
+
+await updateDoc(doc(db,'projects',selectedProjectId),data);
+msg.textContent='Project Updated Successfully!';
+
+}catch(error){
+msg.textContent='Update Failed: '+error.message;
+}finally{
+btn.disabled=false;
+}
+
+});
+
+// SAVE STORY CAST CREW FINANCE ETC.
+
+document.getElementById('saveExtraBtn').addEventListener('click',async()=>{
+
+if(!selectedProjectId)return;
+
+const data={
+
+story:document.getElementById('editStory').value,
+script:document.getElementById('editScript').value,
+cast:document.getElementById('editCast').value,
+crew:document.getElementById('editCrew').value,
+schedule:document.getElementById('editSchedule').value,
+locations:document.getElementById('editLocations').value,
+expenses:document.getElementById('editExpenses').value,
+investors:document.getElementById('editInvestors').value
+
+};
+
+const btn=document.getElementById('saveExtraBtn');
+const msg=document.getElementById('extraMessage');
+
+btn.disabled=true;
+msg.textContent='Saving...';
+
+try{
+
+await updateDoc(doc(db,'projects',selectedProjectId),data);
+msg.textContent='All Project Details Saved Successfully!';
+
+}catch(error){
+msg.textContent='Save Failed: '+error.message;
+}finally{
+btn.disabled=false;
+}
+
+});
+
+document.getElementById('connectFirebaseBtn').addEventListener('click',()=>{
+alert(auth.currentUser?'Firebase Connected Successfully!':'Please Login First.');
+});
+
+</script>
 
 <script>
 if("serviceWorker" in navigator){
