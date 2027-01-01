@@ -2,9 +2,13 @@
 <!doctype html>
 <html lang="te">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101318"><title>NVR Creations | Company Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101318">
+<link rel="manifest" href="./manifest.json">
+<title>NVR Creations | Company Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#0d1117;--panel:#151b24;--panel2:#1b2430;--line:#293442;--text:#edf2f7;--muted:#9aa8b7;--gold:#d7a83e;--red:#d94b52;--blue:#4387d8;--green:#39b889;--shadow:0 12px 32px #0005}
 *{box-sizing:border-box}
@@ -75,12 +79,12 @@ button{font:inherit;cursor:pointer}
 .page.active{display:block}
 .placeholder{padding:28px;text-align:center;color:var(--muted)}
 .placeholder strong{display:block;color:var(--text);font-size:18px;margin-bottom:7px}
-.mobilehead{display:none}
 .notice{font-size:11px;color:#d8c18c;margin-top:15px}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.sectiongrid{grid-template-columns:1fr}.deptgrid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:680px){.app{display:block}.sidebar{position:fixed;z-index:5;top:auto;bottom:0;left:0;right:0;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:#111720}.brand,.navlabel,.sidefoot{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{display:grid;justify-items:center;gap:2px;padding:7px 5px;font-size:9px;flex:1;text-align:center;border-radius:8px}.nav button .ico{font-size:17px}.main{padding:19px 14px 95px}.topbar{margin-bottom:17px}.topbar h2{font-size:21px}.top-actions .pill{display:none}.admin{font-size:11px}.welcome{padding:17px}.welcome h3{font-size:18px}.welcome p{font-size:12px;max-width:230px}.welcome:after{font-size:75px;right:8px;top:0}.stats{gap:9px}.card{padding:13px}.num{font-size:23px}.deptgrid{grid-template-columns:repeat(2,1fr)}.date{display:none}}
 </style>
 </head>
+
 <body>
 <div class="app">
 <aside class="sidebar">
@@ -156,64 +160,43 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <div class="page" id="page-films">
-  <div class="card">
-    <div class="cardtitle">
-      <h3>Film Projects</h3>
-      <button class="pill" onclick="document.getElementById('projectForm').style.display='block'">＋ Add Project</button>
-    </div>
-
-    <div id="projectForm" style="display:none; padding:15px; background:#1b222c; border-radius:12px;">
-      <h3>Create New Film Project</h3>
-
-      <label>Project Name</label>
-      <input id="projectName" type="text" placeholder="Enter Project Name" style="width:100%;padding:12px;margin:8px 0;">
-
-      <label>Movie Title</label>
-      <input id="movieTitle" type="text" placeholder="Enter Movie Title" style="width:100%;padding:12px;margin:8px 0;">
-
-      <label>Language</label>
-      <select id="projectLanguage" style="width:100%;padding:12px;margin:8px 0;">
-        <option value="">Select Language</option>
-        <option>Tamil</option>
-        <option>Telugu</option>
-        <option>Hindi</option>
-        <option>Other</option>
-      </select>
-
-      <label>Director</label>
-      <input id="projectDirector" type="text" placeholder="Director Name" style="width:100%;padding:12px;margin:8px 0;">
-
-      <label>Producer</label>
-      <input id="projectProducer" type="text" placeholder="Producer Name" style="width:100%;padding:12px;margin:8px 0;">
-
-      <label>Film Budget (₹)</label>
-      <input id="projectBudget" type="number" placeholder="Enter Budget" style="width:100%;padding:12px;margin:8px 0;">
-
-      <label>Production Start Date</label>
-      <input id="projectStartDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
-
-      <label>Expected Release Date</label>
-      <input id="projectReleaseDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
-
-      <label>Project Status</label>
-      <select id="projectStatus" style="width:100%;padding:12px;margin:8px 0;">
-        <option>Pre-production</option>
-        <option>Shooting</option>
-        <option>Post-production</option>
-        <option>Completed</option>
-      </select>
-
-      <button class="pill" id="saveProjectBtn">Save Project</button>
-      <button class="pill" onclick="document.getElementById('projectForm').style.display='none'">Cancel</button>
-      <p id="projectMessage"></p>
-    </div>
-
-    <div id="projectList" class="placeholder">
-      <strong>Film Project Management</strong>
-      మీ సినిమా ప్రాజెక్టులు ఇక్కడ కనిపిస్తాయి.
-    </div>
-  </div>
+<div class="card">
+<div class="cardtitle">
+<h3>Film Projects</h3>
+<button class="pill" onclick="document.getElementById('projectForm').style.display='block'">＋ Add Project</button>
 </div>
+<div id="projectForm" style="display:none;padding:15px;background:#1b222c;border-radius:12px;">
+<h3>Create New Film Project</h3>
+<label>Project Name</label>
+<input id="projectName" type="text" placeholder="Enter Project Name" style="width:100%;padding:12px;margin:8px 0;">
+<label>Movie Title</label>
+<input id="movieTitle" type="text" placeholder="Enter Movie Title" style="width:100%;padding:12px;margin:8px 0;">
+<label>Language</label>
+<select id="projectLanguage" style="width:100%;padding:12px;margin:8px 0;">
+<option value="">Select Language</option><option>Tamil</option><option>Telugu</option><option>Hindi</option><option>Other</option>
+</select>
+<label>Director</label>
+<input id="projectDirector" type="text" placeholder="Director Name" style="width:100%;padding:12px;margin:8px 0;">
+<label>Producer</label>
+<input id="projectProducer" type="text" placeholder="Producer Name" style="width:100%;padding:12px;margin:8px 0;">
+<label>Film Budget (₹)</label>
+<input id="projectBudget" type="number" placeholder="Enter Budget" style="width:100%;padding:12px;margin:8px 0;">
+<label>Production Start Date</label>
+<input id="projectStartDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
+<label>Expected Release Date</label>
+<input id="projectReleaseDate" type="date" style="width:100%;padding:12px;margin:8px 0;">
+<label>Project Status</label>
+<select id="projectStatus" style="width:100%;padding:12px;margin:8px 0;">
+<option>Pre-production</option><option>Shooting</option><option>Post-production</option><option>Completed</option>
+</select>
+<button class="pill" id="saveProjectBtn">Save Project</button>
+<button class="pill" onclick="document.getElementById('projectForm').style.display='none'">Cancel</button>
+<p id="projectMessage"></p>
+</div>
+<div id="projectList" class="placeholder"><strong>Film Project Management</strong>మీ సినిమా ప్రాజెక్టులు ఇక్కడ కనిపిస్తాయి.</div>
+</div>
+</div>
+
 <div class="page" id="page-tasks"><div class="card"><div class="placeholder"><strong>Task Management</strong>పనులు కేటాయించడం, బాధ్యతలు, గడువులు, పూర్తయిన పనుల వివరాలు ఇక్కడ ఉంటాయి.</div></div></div>
 <div class="page" id="page-schedule"><div class="card"><div class="placeholder"><strong>Shooting Schedule</strong>షూటింగ్ తేదీలు, Call Sheets, రోజువారీ షెడ్యూల్, లొకేషన్లు ఇక్కడ ఉంటాయి.</div></div></div>
 <div class="page" id="page-team"><div class="card"><div class="placeholder"><strong>Employee Management</strong>ఉద్యోగుల వివరాలు, పాత్రలు, విభాగాలు, హాజరు మరియు permissions ఇక్కడ ఉంటాయి.</div></div></div>
@@ -228,162 +211,133 @@ button{font:inherit;cursor:pointer}
 
 <script>
 const titles={dashboard:'Company Dashboard',films:'Film Projects',tasks:'Task Management',schedule:'Shooting Schedule',team:'Employee Management',accounts:'Accounts & Finance',reports:'Reports & Analytics',departments:'Departments',locations:'Locations',documents:'Documents & Contracts',settings:'Settings'};
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('pageTitle').textContent=titles[p]||'Dashboard';window.scrollTo(0,0)}
+function showPage(p){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById('page-'+p).classList.add('active');
+document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+document.getElementById('pageTitle').textContent=titles[p]||'Dashboard';
+window.scrollTo(0,0);
+}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 </script>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAduHDOH3Eo4502Qml8gmgFmVPoqfBFGVU",
-  authDomain: "nvr-creations.firebaseapp.com",
-  projectId: "nvr-creations",
-  storageBucket: "nvr-creations.firebasestorage.app",
-  messagingSenderId: "784847673036",
-  appId: "1:784847673036:web:373167de84faab159fd469",
-  measurementId: "G-1PR352T9HK"
+const firebaseConfig={
+apiKey:"AIzaSyAduHDOH3Eo4502Qml8gmgFmVPoqfBFGVU",
+authDomain:"nvr-creations.firebaseapp.com",
+projectId:"nvr-creations",
+storageBucket:"nvr-creations.firebasestorage.app",
+messagingSenderId:"784847673036",
+appId:"1:784847673036:web:373167de84faab159fd469",
+measurementId:"G-1PR352T9HK"
 };
 
-const ADMIN_UID = "te8a2MiM01TLOa1XRtb3YPO1uz32";
+const ADMIN_UID="te8a2MiM01TLOa1XRtb3YPO1uz32";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+window.nvrFirebase={app,auth,db};
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const loginOverlay=document.getElementById("loginOverlay");
+const loginButton=document.getElementById("adminLoginBtn");
+const loginMessage=document.getElementById("loginMessage");
 
-window.nvrFirebase = { app, auth, db };
+function showLogin(){loginOverlay.style.display="flex";}
+function hideLogin(){loginOverlay.style.display="none";}
 
-const loginOverlay = document.getElementById("loginOverlay");
-const loginButton = document.getElementById("adminLoginBtn");
-const loginMessage = document.getElementById("loginMessage");
-
-function showLogin() {
-  loginOverlay.style.display = "flex";
+onAuthStateChanged(auth,async(user)=>{
+if(user&&user.uid===ADMIN_UID){hideLogin();}
+else{
+if(user)await signOut(auth);
+showLogin();
 }
-
-function hideLogin() {
-  loginOverlay.style.display = "none";
-}
-
-onAuthStateChanged(auth, async (user) => {
-  if (user && user.uid === ADMIN_UID) {
-    hideLogin();
-  } else {
-    if (user) await signOut(auth);
-    showLogin();
-  }
 });
 
-loginButton.addEventListener("click", async () => {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-
-  if (!email || !password) {
-    loginMessage.textContent = "Email మరియు Password నమోదు చేయండి.";
-    return;
-  }
-
-  loginButton.disabled = true;
-  loginMessage.textContent = "Login అవుతోంది...";
-
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-
-    if (result.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      loginMessage.textContent = "ఈ Account కు Admin Access లేదు.";
-      return;
-    }
-
-    loginMessage.textContent = "Login Successful!";
-  } catch (error) {
-    loginMessage.textContent = "Login Failed: " + error.message;
-  } finally {
-    loginButton.disabled = false;
-  }
+loginButton.addEventListener("click",async()=>{
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+if(!email||!password){
+loginMessage.textContent="Email మరియు Password నమోదు చేయండి.";
+return;
+}
+loginButton.disabled=true;
+loginMessage.textContent="Login అవుతోంది...";
+try{
+const result=await signInWithEmailAndPassword(auth,email,password);
+if(result.user.uid!==ADMIN_UID){
+await signOut(auth);
+loginMessage.textContent="ఈ Account కు Admin Access లేదు.";
+return;
+}
+loginMessage.textContent="Login Successful!";
+}catch(error){
+loginMessage.textContent="Login Failed: "+error.message;
+}finally{
+loginButton.disabled=false;
+}
 });
 
-window.nvrLogout = () => signOut(auth);
-  const saveProjectBtn = document.getElementById("saveProjectBtn");
+window.nvrLogout=()=>signOut(auth);
 
-saveProjectBtn.addEventListener("click", async () => {
-  const project = {
-    projectName: document.getElementById("projectName").value.trim(),
-    movieTitle: document.getElementById("movieTitle").value.trim(),
-    language: document.getElementById("projectLanguage").value,
-    director: document.getElementById("projectDirector").value.trim(),
-    producer: document.getElementById("projectProducer").value.trim(),
-    budget: Number(document.getElementById("projectBudget").value || 0),
-    startDate: document.getElementById("projectStartDate").value,
-    releaseDate: document.getElementById("projectReleaseDate").value,
-    status: document.getElementById("projectStatus").value,
-    createdAt: new Date().toISOString()
-  };
+const saveProjectBtn=document.getElementById("saveProjectBtn");
+saveProjectBtn.addEventListener("click",async()=>{
+const project={
+projectName:document.getElementById("projectName").value.trim(),
+movieTitle:document.getElementById("movieTitle").value.trim(),
+language:document.getElementById("projectLanguage").value,
+director:document.getElementById("projectDirector").value.trim(),
+producer:document.getElementById("projectProducer").value.trim(),
+budget:Number(document.getElementById("projectBudget").value||0),
+startDate:document.getElementById("projectStartDate").value,
+releaseDate:document.getElementById("projectReleaseDate").value,
+status:document.getElementById("projectStatus").value,
+createdAt:new Date().toISOString()
+};
 
-  if (!project.projectName || !project.movieTitle) {
-    document.getElementById("projectMessage").textContent =
-      "Project Name మరియు Movie Title నమోదు చేయండి.";
-    return;
-  }
+if(!project.projectName||!project.movieTitle){
+document.getElementById("projectMessage").textContent="Project Name మరియు Movie Title నమోదు చేయండి.";
+return;
+}
 
-  saveProjectBtn.disabled = true;
-  document.getElementById("projectMessage").textContent = "Saving...";
-
-  try {
-    const { collection, addDoc } = await import(
-      "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js"
-    );
-
-    await addDoc(collection(db, "projects"), project);
-
-    document.getElementById("projectMessage").textContent =
-      "Project Saved Successfully!";
-
-    document.getElementById("projectForm").style.display = "none";
-  } catch (error) {
-    document.getElementById("projectMessage").textContent =
-      "Save Failed: " + error.message;
-  } finally {
-    saveProjectBtn.disabled = false;
-  }
+saveProjectBtn.disabled=true;
+document.getElementById("projectMessage").textContent="Saving...";
+try{
+await addDoc(collection(db,"projects"),project);
+document.getElementById("projectMessage").textContent="Project Saved Successfully!";
+document.getElementById("projectForm").style.display="none";
+}catch(error){
+document.getElementById("projectMessage").textContent="Save Failed: "+error.message;
+}finally{
+saveProjectBtn.disabled=false;
+}
 });
 </script>
-  <div id="loginOverlay" style="display:none; position:fixed; inset:0; background:#101318; z-index:99999; align-items:center; justify-content:center; padding:20px;">
-  <div style="background:#1b222c; padding:28px; border-radius:16px; width:100%; max-width:380px; color:white;">
-    <h2>NVR CREATIONS</h2>
-    <h3>Admin Login</h3>
-    <input id="adminEmail" type="email" placeholder="Admin Email" style="width:100%;padding:13px;margin:10px 0;">
-    <input id="adminPassword" type="password" placeholder="Password" style="width:100%;padding:13px;margin:10px 0;">
-    <button id="adminLoginBtn" style="width:100%;padding:14px;background:#d7193f;color:white;border:0;border-radius:8px;">LOGIN</button>
-    <p id="loginMessage"></p>
-  </div>
-  </div>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("NVR App Ready"))
-      .catch(error => console.error("App Error:", error));
-  });
+
+<div id="loginOverlay" style="display:none;position:fixed;inset:0;background:#101318;z-index:99999;align-items:center;justify-content:center;padding:20px;">
+<div style="background:#1b222c;padding:28px;border-radius:16px;width:100%;max-width:380px;color:white;">
+<h2>NVR CREATIONS</h2>
+<h3>Admin Login</h3>
+<input id="adminEmail" type="email" placeholder="Admin Email" style="width:100%;padding:13px;margin:10px 0;">
+<input id="adminPassword" type="password" placeholder="Password" style="width:100%;padding:13px;margin:10px 0;">
+<button id="adminLoginBtn" style="width:100%;padding:14px;background:#d7193f;color:white;border:0;border-radius:8px;">LOGIN</button>
+<p id="loginMessage"></p>
+</div>
+</div>
+
+<script>
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.then(()=>console.log("NVR App Ready"))
+.catch(error=>console.error("App Error:",error));
+});
 }
-  </script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("NVR App Ready"))
-      .catch(error => console.error("App Error:", error));
-  });
-}
-  </script>
+</script>
+
 </body>
 </html>
