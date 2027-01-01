@@ -313,6 +313,49 @@ loginButton.addEventListener("click", async () => {
 });
 
 window.nvrLogout = () => signOut(auth);
+  const saveProjectBtn = document.getElementById("saveProjectBtn");
+
+saveProjectBtn.addEventListener("click", async () => {
+  const project = {
+    projectName: document.getElementById("projectName").value.trim(),
+    movieTitle: document.getElementById("movieTitle").value.trim(),
+    language: document.getElementById("projectLanguage").value,
+    director: document.getElementById("projectDirector").value.trim(),
+    producer: document.getElementById("projectProducer").value.trim(),
+    budget: Number(document.getElementById("projectBudget").value || 0),
+    startDate: document.getElementById("projectStartDate").value,
+    releaseDate: document.getElementById("projectReleaseDate").value,
+    status: document.getElementById("projectStatus").value,
+    createdAt: new Date().toISOString()
+  };
+
+  if (!project.projectName || !project.movieTitle) {
+    document.getElementById("projectMessage").textContent =
+      "Project Name మరియు Movie Title నమోదు చేయండి.";
+    return;
+  }
+
+  saveProjectBtn.disabled = true;
+  document.getElementById("projectMessage").textContent = "Saving...";
+
+  try {
+    const { collection, addDoc } = await import(
+      "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js"
+    );
+
+    await addDoc(collection(db, "projects"), project);
+
+    document.getElementById("projectMessage").textContent =
+      "Project Saved Successfully!";
+
+    document.getElementById("projectForm").style.display = "none";
+  } catch (error) {
+    document.getElementById("projectMessage").textContent =
+      "Save Failed: " + error.message;
+  } finally {
+    saveProjectBtn.disabled = false;
+  }
+});
 </script>
   <div id="loginOverlay" style="display:none; position:fixed; inset:0; background:#101318; z-index:99999; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#1b222c; padding:28px; border-radius:16px; width:100%; max-width:380px; color:white;">
