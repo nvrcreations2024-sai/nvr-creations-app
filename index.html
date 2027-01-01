@@ -367,5 +367,14 @@ saveProjectBtn.addEventListener("click", async () => {
     <p id="loginMessage"></p>
   </div>
   </div>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("NVR App Ready"))
+      .catch(error => console.error("App Error:", error));
+  });
+}
+  </script>
 </body>
 </html>
